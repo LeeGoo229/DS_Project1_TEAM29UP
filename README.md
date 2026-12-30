@@ -32,27 +32,24 @@
 
 ```text
 DS_Project1_TEAM29UP/
-├── README.md
-├── requirements.txt
-├── .gitignore
+├── README.md                         # 문제 정의 · 실행 방법 · 모델 비교 · 팀원 역할 (필수)
+├── requirements.txt                  # 실행 패키지 버전 (sklearn, imbalanced-learn, xgboost, streamlit 등)
+├── .gitignore                        # data/, *.csv, *.xlsx, .env, .ipynb_checkpoints/ 제외
 ├── notebooks/
-│   ├── 00_common_utils.ipynb         # 공용 함수(UDF) 단일 정의
-│   ├── 01_eda_and_preprocess.ipynb   # 중복 제거(분할 전) · 층화 분할
+│   ├── 00_common_utils.ipynb         # 공용 함수(UDF) 단일 정의 (품질점검 · 분할 · 평가)
+│   ├── 01_eda_and_preprocess.ipynb   # 중복 제거(분할 전) · 결측/이상치 · Train/Test 층화 분할
 │   ├── 02_baseline.ipynb             # 불균형 처리 전 Baseline 4종
-│   ├── 03_imbalanced_exp.ipynb       # Class Weight · Under Sampling · SMOTE (1:3·1:2·1:1)
+│   ├── 03_imbalanced_exp.ipynb       # Class Weight · Under Sampling · SMOTE (1:3 · 1:2 · 1:1)
 │   ├── 04_tuning_and_eval.ipynb      # CV · 하이퍼파라미터 튜닝 · Confusion Matrix · Trade-off
-│   └── members/                      # 개인 작업본 (YYYYMMDD_이름_단계_v1.ipynb)
+│   └── members/                      # 전원 공통 수행 개인 작업본 (YYYYMMDD_이름_단계_v1.ipynb)
+├── src/
+│   └── common_utils.py               # (선택) 공용 함수 .py 추출 시 사용
 ├── app/
-│   └── app.py                        # Streamlit 대시보드 (실측 결과 연동)
-├── src/                              # 공용 .py 모듈 (필요할 때)
-├── results/                          # 아래 CSV는 노트북 실행 후 생성
-│   ├── class_distribution.csv        # 중복 제거 전후 클래스 분포
-│   ├── metrics_summary.csv           # 실측 성능 요약표 (대시보드 연동)
-│   ├── confusion.csv                 # 실험별 Confusion Matrix
-│   └── figures/                      # 비교 차트 PNG
-└── data/                             # 폴더만 공유. 데이터 파일은 Drive에서 다운로드
-    ├── raw/
-    └── processed/
+│   └── app.py                        # Streamlit 대시보드 (실측 결과 JSON/CSV 로드 방식)
+├── results/
+│   ├── metrics_summary.csv           # 대시보드 연동용 실측 성능 요약표 (가상 수치 금지)
+│   └── figures/                      # README·대시보드용 핵심 차트 PNG
+└── data/{raw, processed}/            # 폴더만 공유 (데이터 파일은 Google Drive에서 다운로드)
 ```
 
 ---

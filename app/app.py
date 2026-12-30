@@ -18,7 +18,8 @@ st.title("기업 부도 위험 예측")
 for title, filename, notebook in SECTIONS:
     st.header(title)
     path = RESULTS_DIR / filename
-    if path.exists():
-        st.dataframe(pd.read_csv(path))
+    df = pd.read_csv(path) if path.exists() else pd.DataFrame()
+    if not df.empty:
+        st.dataframe(df)
     else:
         st.info(f"아직 결과가 없습니다. {notebook}을 실행해 results/{filename}을 만드세요.")
