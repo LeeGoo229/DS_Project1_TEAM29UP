@@ -7,7 +7,7 @@
 | 팀 | 1팀 희구업 |
 | 기간 | 2026-12-30 ~ 2027-01-06 |
 | 데이터 | Corporate Default Financial Dataset (CC BY 4.0) |
-| 현재 단계 | 데이터 점검과 공용 함수 작성 중. 모델 결과는 아직 없습니다. |
+| 현재 단계 | 공용 함수 통합 완료. 팀 공식 모델 결과는 아직 없습니다. 개인 작업본의 중간 결과는 [리더 작업본](notebooks/members/leader/README.md)과 [Releases](https://github.com/LeeGoo229/DS_Project1_TEAM29UP/releases)에 있습니다. |
 
 ## 1. 문제 정의
 
@@ -75,11 +75,14 @@ DS_Project1_TEAM29UP/
 
 | 함수 | 하는 일 | 상태 |
 | :--- | :--- | :--- |
-| `check_data_quality()` | 크기, 빈 값, 중복, 클래스 분포 점검 | 작성 예정 |
-| `split_stratified_data()` | 중복 제거 뒤 Train/Test 분할 | 초안 |
-| `evaluate_binary_model()` | 지표와 FN, FP 계산 | 검토 중 (PR #1) |
-| `run_imbalance_exp()` | 불균형 처리 방법과 비율 비교 | 검토 중 (PR #1) |
-| `run_tuning()` | 교차검증으로 하이퍼파라미터 튜닝 | 검토 중 (PR #1) |
+| `check_data_quality()` | 크기, 빈 값, 중복, 클래스 분포 점검 | v0.3 |
+| `split_stratified_data()` | 중복 제거 뒤 Train/Test 분할 | v0.3 |
+| `prepare_eda_data()` | 중복 제거, 분할, 품질표를 한 번에 준비 | v0.3 |
+| `make_train_folds()` | 층화 5폴드의 소속과 건수 확인 | v0.3 |
+| `build_preprocessor()` | 결측 대체, 이상치 제한, 표준화 선택 | v0.3 |
+| `evaluate_binary_model()` | 지표와 FN, FP 계산 | v0.3 |
+| `run_imbalance_exp()` | 불균형 처리 방법과 비율 비교 | v0.3 |
+| `run_tuning()` | 교차검증으로 하이퍼파라미터 튜닝 | v0.3 |
 
 ## 5. 실행 방법
 
@@ -103,7 +106,7 @@ X_train, X_test, y_train, y_test = split_stratified_data(df_raw)
 
 ## 6. 모델 비교 결과
 
-아직 결과가 없습니다. 실험이 끝나면 `results/metrics_summary.csv`의 값으로 채웁니다.
+아직 팀 공식 결과가 없습니다. 실험이 끝나면 `results/metrics_summary.csv`의 값으로 채웁니다.
 
 | 모델 | 불균형 처리 | Accuracy | Precision | Recall | F1 | PR-AUC | FN | FP |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
